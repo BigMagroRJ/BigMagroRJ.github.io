@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marcar | Barbearia Pente Quatro (demonstração)</title><meta name="description" content="Escolha o serviço, o barbeiro, o dia e a hora."><meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg"><link rel="preload" href="../letras/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="site.css"></head>
+<body data-nome="Barbearia Pente Quatro" class="p-marcar"><a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+<div class="faixa"><span>Demonstração. Este negócio não existe.</span><a href="/#exemplos">Miruva</a></div>
+<header class="cab"><a class="logo" href="./"><i></i>Pente Quatro</a><nav aria-label="Principal" id="nav"><a href="./">Início</a><a href="casa.html">A casa</a><a href="contactos.html">Contactos</a></nav><div class="dir"><a class="bt bt--c" href="marcar.html">Marcar corte</a><button class="men" type="button" aria-expanded="false" aria-controls="nav"><i></i>Menu</button></div></header>
+<main id="conteudo"><section class="topo"><h1>Marcar</h1><p>Escolha à sua vontade. No fim, o pedido segue pelo WhatsApp e nós confirmamos.</p></section>
+<form class="marca"><fieldset class="opc serv"><legend class="so">Serviço</legend><label><input type="radio" name="s" value="Corte" checked><b>Corte</b><b>12 €</b><small>Máquina ou tesoura, 30 minutos</small></label><label><input type="radio" name="s" value="Barba"><b>Barba</b><b>9 €</b><small>Navalha e toalha quente, 20 minutos</small></label><label><input type="radio" name="s" value="Corte e barba"><b>Corte e barba</b><b>19 €</b><small>O serviço completo, 50 minutos</small></label><label><input type="radio" name="s" value="Corte de criança"><b>Corte de criança</b><b>10 €</b><small>Até aos 12 anos, 25 minutos</small></label></fieldset>
+<div class="lado"><fieldset><legend>Com quem</legend><div class="linha"><label><input type="radio" name="b" value="quem estiver livre" checked>Qualquer um</label><label><input type="radio" name="b" value="Tó">Tó</label><label><input type="radio" name="b" value="Rúben">Rúben</label></div></fieldset>
+<fieldset><legend>Dia</legend><div class="linha" id="dias"></div></fieldset><fieldset><legend>Hora</legend><div class="linha" id="horas"></div></fieldset>
+<div class="res"><span>O seu pedido</span><p id="res" aria-live="polite"></p><button class="bt bt--c">Marcar pelo WhatsApp</button></div></div></form></main>
+<footer class="w"><p class="g">Pente Quatro</p><p>Rua do Exemplo, 4<br>Terça a sábado</p><ul><li><a href="marcar.html">Marcar</a></li><li><a href="casa.html">A casa</a></li><li><a href="contactos.html">Contactos</a></li></ul></footer>
+<script src="../base.js"></script><script>(function(){var D=dias(5,[0,1]),f=document.forms[0],$=function(i){return document.getElementById(i)},P=['12 €','9 €','19 €','10 €'],u=new URLSearchParams(location.search);
+$('dias').innerHTML=D.map(function(x,i){return '<label aria-label="'+x.l+'"><input type="radio" name="d" value="'+i+'"'+(i?'':' checked')+'>'+x.s+'<br>'+x.n+'</label>'}).join('');
+$('horas').innerHTML=['10h00','11h30','14h00','15h30','16h30','17h30'].map(function(x,i){return '<label><input type="radio" name="h" value="'+x+'"'+(i?'':' checked')+'>'+x+'</label>'}).join('');
+if(f.s[u.get('s')])f.s[u.get('s')].checked=true;[].forEach.call(f.b,function(x){if(x.value===u.get('b'))x.checked=true});
+function t(){return f.s.value+' com '+(f.b.value==='quem estiver livre'?'':'o ')+f.b.value+', '+D[f.d.value].l+', às '+f.h.value}
+function v(){$('res').textContent=t()+'. '+P[[].findIndex.call(f.s,function(x){return x.checked})]}
+f.addEventListener('change',v);v();f.addEventListener('submit',function(e){e.preventDefault();pedir('Olá! Queria marcar:\n'+t()+'.\nEstá livre?')})})();</script></body></html>
