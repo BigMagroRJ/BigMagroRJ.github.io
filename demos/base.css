@@ -5,7 +5,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{
 h1,h2,h3{text-wrap:balance}.w{padding-inline:var(--lado)}
 .so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .saltar{position:absolute;left:-99rem;z-index:99;padding:1rem;background:#fff;color:#000}.saltar:focus{left:0;top:0}
-.faixa{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.75rem;padding:.2rem var(--lado);background:#040506;color:#fff;font:600 .95rem/1.25 var(--texto)}
+.faixa{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.75rem;padding:.2rem var(--lado);background:#051214;color:#fff;font:600 .95rem/1.25 var(--texto)}
 .faixa a{flex:none;display:inline-flex;align-items:center;min-height:2.75rem;font-weight:700;text-underline-offset:.25em}.faixa :focus-visible{outline:3px solid #fff}
 /* cabeçalho e menu */
 .cab{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;min-height:4.5rem;padding:.5rem var(--lado)}
@@ -27,11 +27,11 @@ h1,h2,h3{text-wrap:balance}.w{padding-inline:var(--lado)}
 footer{padding-bottom:6rem!important}
 /* janela da mensagem */
 dialog{width:min(27rem,calc(100vw - 2rem));padding:1.5rem;border:0;border-radius:.6rem;background:#fff;color:#111214;font:500 1.05rem/1.5 var(--texto)}
-dialog::backdrop{background:#040506cc}
+dialog::backdrop{background:#051214cc}
 dialog h2{font:700 1.4rem/1.2 var(--texto)!important;letter-spacing:-.01em;text-transform:none}
 dialog .bolha{margin:1.1rem 0;padding:.9rem 1rem;border-radius:.2rem .9rem .9rem .9rem;background:#ececed;white-space:pre-line;overflow-wrap:anywhere}
 dialog div{display:grid;gap:.6rem;margin-top:1.25rem}
 dialog a,dialog button{display:flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.5rem 1rem;border:2px solid #111214;border-radius:.375rem;font:700 1.05rem/1.2 var(--texto);text-decoration:none}
-dialog a{background:#111214;color:#fff}dialog button{background:#fff;color:#111214}dialog :focus-visible{outline:3px solid #ff6363;outline-offset:2px}
+dialog a{background:#111214;color:#fff}dialog button{background:#fff;color:#111214}dialog :focus-visible{outline:3px solid #0e307f;outline-offset:2px}
 @media(min-width:60rem){.men,.barra{display:none}.cab nav,.menu .cab nav{display:flex;position:static;gap:2rem;padding:0;border:0;margin-left:auto}.menu .cab nav a{border:0;font-size:inherit;min-height:2.75rem}.dir .bt{display:inline-flex;min-height:2.9rem;padding:.4rem 1.2rem}footer{padding-bottom:2rem!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
