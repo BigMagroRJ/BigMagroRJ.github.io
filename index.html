@@ -90,6 +90,10 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 2rem;padding:2re
 @media(min-width:75rem){.planos{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('m-inercia','m-titulos','m-foto','m-pino');setTimeout(function(){if(!window.__mov)document.documentElement.classList.remove('m-inercia','m-titulos','m-foto','m-pino')},3500)}</script>
+<link rel="stylesheet" href="/js/movimento.css"><link rel="stylesheet" href="/js/voo.css"><script src="/js/voo.js"></script>
+<script defer src="/js/lenis.min.js"></script><script defer src="/js/movimento.js"></script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/demos/*/"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
@@ -99,7 +103,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 2rem;padding:2re
 </header>
 <main id="conteudo">
 <section class="hero">
-  <div class="teclas"><picture><source media="(min-width:44rem)" srcset="/img/teclas.webp" width="1920" height="1080"><img src="/img/teclas-telemovel.webp" width="900" height="1000" alt="Teclado escuro com ícones de negócios e uma tecla vermelha a dizer Entre" fetchpriority="high"></picture><picture><source media="(min-width:44rem)" srcset="/img/teclas-baixo.webp" width="1920" height="1080"><img class="baixo" src="/img/teclas-telemovel-baixo.webp" width="900" height="1000" alt="" aria-hidden="true"></picture></div>
+  <div class="teclas"><div class="viva"><div class="respira"><picture><source media="(min-width:44rem)" srcset="/img/teclas.webp" width="1920" height="1080"><img src="/img/teclas-telemovel.webp" width="900" height="1000" alt="Teclado escuro com ícones de negócios e uma tecla vermelha a dizer Entre" fetchpriority="high"></picture><picture><source media="(min-width:44rem)" srcset="/img/teclas-baixo.webp" width="1920" height="1080"><img class="baixo" src="/img/teclas-telemovel-baixo.webp" width="900" height="1000" alt="" aria-hidden="true"></picture></div></div></div>
   <div class="hero__txt"><h1>O seu negócio merece um site que traz clientes.</h1>
     <p>Criação de sites para barbearias, restaurantes, lojas, clínicas e oficinas. <b>Vê uma demonstração com o nome do seu negócio e só depois decide.</b></p>
     <div class="acoes"><a class="bt bt--v" data-iman href="https://wa.me/351966186179?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Miruva%20e%20queria%20ver%20uma%20demonstra%C3%A7%C3%A3o%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8.2 8.2 0 1 1 8.6 19z"/><path d="M8.3 9.5h7.4M8.3 13h4.7"/></svg>Pedir demonstração</a><a class="bt bt--fio" href="#precos">Ver preços</a></div>
@@ -144,13 +148,14 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 2rem;padding:2re
   <div class="manut"><strong>Manutenção: +25&nbsp;€ por mês</strong><p>É opcional. Eu trato das atualizações e das pequenas alterações, para não ter de pensar nisso. Sem ela, o site continua online e só paga o domínio, uma vez por ano.</p></div>
 </section>
 
-<section class="sec rua" id="como">
+<section class="sec rua" id="como"><div class="palco">
   <h2>Três passos, sem complicar.</h2>
   <ol class="passos">
     <li><p class="n">1</p><h3>Falamos no WhatsApp</h3><p>Conta-me o que faz e o que precisa. Quem responde é quem vai fazer o site.</p></li>
     <li><p class="n">2</p><h3>Mostro-lhe como fica</h3><p>Vê uma demonstração no seu telemóvel, com o nome do seu negócio, e diz-me o que mudava.</p></li>
     <li><p class="n">3</p><h3>O site fica online</h3><p>Ponho tudo a funcionar e entrego-lhe o endereço, pronto a pôr na porta, no cartão e no Instagram.</p></li>
   </ol>
+  </div>
 </section>
 
 <section class="sec quem" id="quem">

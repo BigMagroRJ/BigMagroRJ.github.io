@@ -1,0 +1,38 @@
+/* Movimento. Tudo depende das classes m-* postas no <head>: sem elas, ou com
+   movimento reduzido, a página fica exatamente como estava. */
+html.m-inercia.lenis{scroll-behavior:auto}
+
+/* 2. títulos por máscara */
+.m-titulos :is(h1,main h2):not(.pronto){opacity:0}
+.linha{display:block;overflow:hidden;padding:.12em .06em .2em;margin:-.12em -.06em -.2em;white-space:nowrap}
+.linha>span{display:block;transform:translateY(125%);transition:transform .9s cubic-bezier(.16,1,.3,1) calc(var(--i)*.11s)}
+.fatias{display:flex;flex-direction:column}
+.sobe .linha>span{transform:none}
+
+/* 3. foto viva: respira, acompanha a página e apanha outra luz */
+.m-foto .teclas{overflow:hidden}
+.m-foto .viva{transform:translate3d(0,calc(var(--y,0)*1px),0);will-change:transform}
+.m-foto .respira{position:relative;transform-origin:50% 38%;animation:respira 13s cubic-bezier(.45,0,.55,1) infinite alternate}
+.m-foto .teclas::after{content:"";position:absolute;inset:-10% -40%;pointer-events:none;background:radial-gradient(34% 46% at 50% 36%,#ffe9d62e,transparent 72%);mix-blend-mode:soft-light;animation:luz 17s cubic-bezier(.45,0,.55,1) infinite alternate}
+.m-foto .teclas.longe *,.m-foto .teclas.longe::after,.m-foto .parada .respira,.m-foto .parada::after{animation-play-state:paused}
+@keyframes respira{to{transform:scale(1.055)}}
+@keyframes luz{from{transform:translate3d(-24%,0,0);opacity:.5}to{transform:translate3d(24%,4%,0);opacity:1}}
+.parar{position:absolute;left:-99rem;top:5.5rem;z-index:12;min-height:2.75rem;padding:.5rem 1rem;border:0;border-radius:8px;background:#e6e6e6;color:#2f3031;font:500 1rem/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.parar:focus-visible{left:1rem}
+
+/* 4a. computador: a secção agarra e os três passos montam-se com a página */
+@media(min-width:60rem) and (min-height:36rem){
+.m-pino #como{height:300vh;padding-block:0}
+.m-pino .palco{position:sticky;top:0;display:grid;align-content:center;min-height:100vh;padding-top:4.5rem}
+.m-pino .passos li{--k:0;--t:clamp(0,calc(var(--k)*1.9),1);--h:clamp(0,calc(var(--k)*2.4 - .75),1);--p:clamp(0,calc(var(--k)*2.4 - 1.25),1)}
+.m-pino .passos .n{opacity:var(--t);transform:translate3d(0,calc((1 - var(--t))*-5rem),0) rotate(calc((1 - var(--t))*-14deg)) scale(calc(1.5 - var(--t)*.5))}
+.m-pino .passos h3{opacity:var(--h);transform:translate3d(0,calc((1 - var(--h))*1.75rem),0)}
+.m-pino .passos .n~p{opacity:var(--p);transform:translate3d(0,calc((1 - var(--p))*1.75rem),0)}
+}
+/* 4b. telemóvel: sem agarrar, cada passo entra quando chega */
+@media(max-width:59.99rem),(max-height:35.99rem){
+.m-pino .passos :is(.n,h3,p){transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.m-pino .passos h3{transition-delay:.12s}.m-pino .passos .n~p{transition-delay:.22s}
+.m-pino .passos li:not(.chegou) .n{opacity:0;transform:translate3d(0,-1.75rem,0) scale(1.2)}
+.m-pino .passos li:not(.chegou) :is(h3,.n~p){opacity:0;transform:translate3d(0,1.25rem,0)}
+}
